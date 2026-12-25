@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вестник новогоднего волшебства. Особый выпуск: Оля года — 2026</title>
+
+<!-- ================= ШРИФТЫ ================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ПЕРЕМЕННЫЕ — легко менять цвета и шрифты
+   ============================================================ */
+:root{
+  --paper:      #f2e7cf;   /* кремовая бумага */
+  --paper-2:    #ece0c4;
+  --ink:        #2b2016;   /* основной текст */
+  --ink-soft:   #4d3c2a;
+  --burgundy:   #7a1b2a;   /* бордовый */
+  --burgundy-2: #9c2b3c;
+  --green:      #1e3b2e;   /* тёмно-зелёный */
+  --green-2:    #2c5543;
+  --gold:       #b08d43;   /* золото */
+  --gold-2:     #d4b565;
+  --shadow:     rgba(70,40,10,.18);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'PT Serif', Georgia, serif;
+  --font-caps:    'Old Standard TT', Georgia, serif;
+  --font-hand:    'Marck Script', cursive;
+}
+
+/* ============================================================
+   БАЗА
+   ============================================================ */
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse at 15% 0%,  rgba(160,120,60,.16), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(160,120,60,.16), transparent 55%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23n)' opacity='0.07'/></svg>");
+  background-size:auto, auto, 260px 260px;
+}
+
+img{ max-width:100%; display:block; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+
+/* Снег поверх всего, но не мешает кликам */
+#snow-canvas{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:60;
+}
+
+/* ============================================================
+   ОБЩИЕ ЭЛЕМЕНТЫ ГАЗЕТЫ
+   ============================================================ */
+.sheet{
+  width:100%;
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 18px;
+  position:relative;
+  z-index:2;
+}
+
+/* Декоративная линейка с орнаментом */
+.rule{
+  display:flex; align-items:center; justify-content:center;
+  gap:14px;
+  color:var(--burgundy);
+  margin:26px 0;
+  font-size:13px;
+  letter-spacing:.15em;
+}
+.rule::before, .rule::after{
+  content:"";
+  height:1px; flex:1;
+  max-width:340px;
+  background:linear-gradient(90deg, transparent, var(--burgundy) 40%, var(--burgundy) 60%, transparent);
+  opacity:.55;
+}
+.rule--thick::before, .rule--thick::after{
+  height:3px;
+  border-top:1px solid var(--burgundy);
+  border-bottom:1px solid var(--burgundy);
+  background:none;
+  opacity:.7;
+}
+
+/* Надзаголовок раздела */
+.kicker{
+  font-family:var(--font-caps);
+  text-transform:uppercase;
+  letter-spacing:.32em;
+  font-size:12px;
+  color:var(--burgundy);
+  text-align:center;
+  margin-bottom:8px;
+}
+
+/* Заголовок раздела */
+.section-title{
+  font-family:var(--font-display);
+  font-weight:900;
+  text-align:center;
+  line-height:1.12;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  font-size:clamp(24px, 4.2vw, 44px);
+  margin-bottom:6px;
+}
+.section-title .accent{ color:var(--burgundy); }
+.section-title .accent-g{ color:var(--green); }
+
+.section-lead{
+  text-align:center;
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:clamp(15px,2vw,18px);
+  max-width:720px;
+  margin:0 auto 8px;
+}
+
+/* Появление при прокрутке */
+.reveal{
+  opacity:0;
+  transform:translateY(34px);
+  transition:opacity .9s cubic-bezier(.2,.7,.3,1), transform .9s cubic-bezier(.2,.7,.3,1);
+  transition-delay:var(--d, 0ms);
+}
+.reveal.visible{ opacity:1; transform:none; }
+
+/* ============================================================
+   РАЗДЕЛ 1 — ОБЛОЖКА
+   ============================================================ */
+.cover{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:34px 16px;
+  transition:opacity .75s ease, transform .75s ease, filter .75s ease;
+  z-index:3;
+}
+.cover.cover--out{
+  opacity:0;
+  transform:scale(1.08) translateY(-24px);
+  filter:blur(4px);
+}
+
+.cover-frame{
+  position:relative;
+  width:100%;
+  max-width:1000px;
+  background:rgba(250,243,228,.62);
+  border:3px double var(--burgundy);
+  padding:clamp(22px, 4.4vw, 52px) clamp(16px, 4vw, 48px);
+  box-shadow:0 18px 60px var(--shadow), inset 0 0 0 1px rgba(176,141,67,.35);
+}
+.cover-frame::before,
+.cover-frame::after{
+  content:"";
+  position:absolute;
+  width:26px; height:26px;
+  border:2px solid var(--gold);
+  opacity:.75;
+}
+.cover-frame::before{ top:10px; left:10px; border-right:none; border-bottom:none; }
+.cover-frame::after{ bottom:10px; right:10px; border-left:none; border-top:none; }
+
+.cover-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 18px;
+  font-family:var(--font-caps);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  border-bottom:1px solid rgba(122,27,42,.45);
+  padding-bottom:10px;
+  margin-bottom:18px;
+}
+
+.masthead{
+  font-family:var(--font-display);
+  font-weight:900;
+  text-align:center;
+  line-height:.98;
+  letter-spacing:.02em;
+  color:var(--burgundy);
+  font-size:clamp(30px, 7.2vw, 78px);
+  text-shadow:1px 1px 0 rgba(176,141,67,.35);
+}
+.masthead span{ display:block; }
+.masthead .line-2{ color:var(--green); }
+
+.masthead-sub{
+  text-align:center;
+  font-family:var(--font-caps);
+  text-transform:uppercase;
+  letter-spacing:.3em;
+  font-size:clamp(10px, 1.5vw, 13px);
+  color:var(--ink-soft);
+  margin-top:10px;
+}
+
+.urgent-wrap{
+  display:flex;
+  justify-content:center;
+  margin:24px 0 8px;
+}
+.urgent{
+  display:inline-block;
+  font-family:var(--font-display);
+  font-weight:900;
+  color:var(--burgundy);
+  font-size:clamp(28px, 6.4vw, 64px);
+  letter-spacing:.04em;
+  line-height:1;
+  padding:6px 20px;
+  border-top:3px solid var(--burgundy);
+  border-bottom:3px solid var(--burgundy);
+  text-shadow:0 2px 0 rgba(176,141,67,.4);
+  animation:pulseSoft 3.4s ease-in-out infinite;
+}
+@keyframes pulseSoft{
+  0%,100%{ transform:scale(1); }
+  50%    { transform:scale(1.025); }
+}
+
+.cover-sub{
+  text-align:center;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(17px, 2.6vw, 26px);
+  color:var(--ink);
+  margin-top:14px;
+}
+
+.cover-date{
+  text-align:center;
+  font-family:var(--font-caps);
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  font-size:clamp(11px, 1.6vw, 13px);
+  color:var(--ink-soft);
+  margin-top:10px;
+}
+
+.btn-open{
+  display:block;
+  margin:30px auto 6px;
+  padding:16px 42px;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(14px, 2vw, 18px);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--paper);
+  background:linear-gradient(180deg, var(--burgundy-2), var(--burgundy));
+  border-radius:2px;
+  box-shadow:0 6px 0 rgba(60,15,20,.55), 0 10px 26px var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  position:relative;
+}
+.btn-open::after{
+  content:"";
+  position:absolute; inset:4px;
+  border:1px solid rgba(212,181,101,.6);
+  pointer-events:none;
+}
+.btn-open:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 8px 0 rgba(60,15,20,.55), 0 16px 32px var(--shadow);
+}
+.btn-open:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 rgba(60,15,20,.55), 0 6px 16px var(--shadow);
+}
+
+.seal{
+  position:absolute;
+  right:clamp(8px, 3vw, 34px);
+  bottom:clamp(8px, 3vw, 30px);
+  width:clamp(74px, 12vw, 118px);
+  height:clamp(74px, 12vw, 118px);
+  border-radius:50%;
+  border:2px double var(--burgundy);
+  display:grid; place-items:center;
+  text-align:center;
+  font-family:var(--font-caps);
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:clamp(7px, 1.1vw, 10px);
+  line-height:1.35;
+  color:var(--burgundy);
+  transform:rotate(-14deg);
+  opacity:.85;
+  pointer-events:none;
+}
+.seal::before{
+  content:"";
+  position:absolute; inset:6px;
+  border-radius:50%;
+  border:1px dashed rgba(122,27,42,.5);
+}
+.seal b{ display:block; font-size:1.5em; letter-spacing:0; }
+
+.deco-star{
+  position:absolute;
+  color:var(--gold);
+  font-size:16px;
+  opacity:.7;
+  animation:twinkle 3s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes twinkle{
+  0%,100%{ opacity:.25; transform:scale(.85); }
+  50%    { opacity:.95; transform:scale(1.1); }
+}
+
+/* ============================================================
+   РАЗДЕЛ 2 — ГЛАВНАЯ НОВОСТЬ
+   ============================================================ */
+.section{
+  padding:clamp(44px, 7vw, 84px) 0;
+  position:relative;
+  z-index:2;
+}
+
+.news-head{
+  text-align:center;
+  margin-bottom:28px;
+}
+.news-head h2{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(22px, 3.6vw, 40px);
+  line-height:1.2;
+  color:var(--ink);
+  max-width:900px;
+  margin:0 auto;
+}
+.news-head h2 em{
+  color:var(--burgundy);
+  font-style:italic;
+}
+
+.article-layout{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:clamp(20px, 3vw, 40px);
+  align-items:start;
+}
+@media (max-width:820px){
+  .article-layout{ grid-template-columns:1fr; }
+}
+
+.article-body p{
+  font-size:clamp(15.5px, 1.55vw, 17.5px);
+  color:var(--ink-soft);
+  margin-bottom:16px;
+  text-align:justify;
+  hyphens:auto;
+}
+.article-body p:first-of-type::first-letter{
+  font-family:var(--font-display);
+  font-weight:900;
+  float:left;
+  font-size:3.4em;
+  line-height:.82;
+  padding:6px 10px 0 0;
+  color:var(--burgundy);
+}
+
+.pull-quote{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(17px, 2vw, 21px);
+  line-height:1.35;
+  color:var(--green);
+  border-left:3px solid var(--gold);
+  padding:6px 0 6px 18px;
+  margin:22px 0;
+}
+
+.photo-frame{
+  position:relative;
+  background:rgba(255,252,244,.55);
+  border:1px solid rgba(122,27,42,.4);
+  padding:12px 12px 0;
+  box-shadow:0 10px 30px var(--shadow);
+  transform:rotate(1.1deg);
+}
+.photo-frame img{
+  width:100%;
+  display:block;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border:1px solid rgba(122,27,42,.25);
+}
+.photo-frame figcaption{
+  font-family:var(--font-caps);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  text-align:center;
+  padding:10px 6px 12px;
+}
+
+/* ============================================================
+   РАЗДЕЛ 3 — НОМИНАЦИИ
+   ============================================================ */
+.nom-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:clamp(16px, 2.4vw, 26px);
+  margin-top:12px;
+}
+
+.nom-card{
+  position:relative;
+  background:rgba(252,246,233,.72);
+  border:1px solid rgba(122,27,42,.35);
+  padding:26px 20px 24px;
+  text-align:center;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, border-color .3s ease;
+  box-shadow:0 6px 22px rgba(70,40,10,.10);
+}
+.nom-card::before{
+  content:"";
+  position:absolute; inset:7px;
+  border:1px solid rgba(176,141,67,.45);
+  pointer-events:none;
+}
+.nom-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 38px var(--shadow);
+  border-color:var(--burgundy);
+}
+
+.nom-medal{
+  width:84px; height:84px;
+  margin:0 auto 14px;
+  color:var(--burgundy);
+  transition:transform .5s cubic-bezier(.2,.8,.3,1.2);
+}
+.nom-card:hover .nom-medal{ transform:rotate(-8deg) scale(1.06); }
+
+.nom-card h3{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(15.5px, 1.7vw, 18px);
+  line-height:1.25;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.nom-card p{
+  font-size:14.5px;
+  color:var(--ink-soft);
+  font-style:italic;
+}
+
+.nom-stamp{
+  position:absolute;
+  top:14px; right:-26px;
+  transform:rotate(-14deg) scale(.6);
+  opacity:0;
+  transition:opacity .35s ease, transform .35s cubic-bezier(.2,.8,.3,1.3);
+  background:var(--burgundy);
+  color:var(--paper);
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:5px 30px;
+  border:1px solid rgba(212,181,101,.7);
+  pointer-events:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+.nom-card.awarded .nom-stamp{
+  opacity:1;
+  transform:rotate(-14deg) scale(1);
+}
+.nom-card.awarded{
+  border-color:var(--gold);
+  background:rgba(255,250,236,.9);
+}
+
+/* ============================================================
+   РАЗДЕЛ 4 — ПРОГНОЗ ПОГОДЫ
+   ============================================================ */
+.weather-board{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:14px;
+  margin-top:12px;
+}
+
+.weather-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:rgba(252,246,233,.6);
+  border-left:4px solid var(--green);
+  padding:16px 18px;
+  box-shadow:0 4px 16px rgba(70,40,10,.08);
+  transition:transform .25s ease, background .25s ease;
+}
+.weather-item:hover{
+  transform:translateX(4px);
+  background:rgba(255,251,240,.9);
+}
+.weather-ico{
+  flex:0 0 46px;
+  width:46px; height:46px;
+  color:var(--green);
+}
+.weather-ico svg{ width:100%; height:100%; }
+
+.weather-text b{
+  display:block;
+  font-family:var(--font-display);
+  font-size:16px;
+  color:var(--ink);
+  line-height:1.25;
+  margin-bottom:3px;
+}
+.weather-text span{
+  font-size:14px;
+  color:var(--ink-soft);
+  font-style:italic;
+}
+
+/* ============================================================
+   РАЗДЕЛ 5 — ГОРОСКОП
+   ============================================================ */
+.horoscope{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(44,85,67,.10), transparent 60%),
+    radial-gradient(ellipse at 75% 80%, rgba(122,27,42,.08), transparent 60%),
+    rgba(250,244,231,.55);
+  border:1px solid rgba(122,27,42,.3);
+  padding:clamp(26px, 4vw, 52px) clamp(18px, 4vw, 46px);
+  overflow:hidden;
+}
+.horoscope::before{
+  content:"";
+  position:absolute; inset:8px;
+  border:1px dashed rgba(176,141,67,.5);
+  pointer-events:none;
+}
+
+.constellation{
+  position:absolute;
+  top:10px; right:10px;
+  width:min(40%, 220px);
+  opacity:.55;
+  pointer-events:none;
+}
+.constellation--left{
+  left:10px; right:auto;
+  bottom:10px; top:auto;
+  width:min(34%, 180px);
+  transform:scaleX(-1);
+}
+
+.horo-list{
+  list-style:none;
+  display:grid;
+  gap:14px;
+  margin-top:16px;
+  position:relative;
+  z-index:2;
+}
+.horo-list li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  font-size:clamp(15px, 1.6vw, 17.5px);
+  color:var(--ink-soft);
+  background:rgba(255,252,243,.55);
+  border:1px solid rgba(176,141,67,.35);
+  padding:14px 18px;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.horo-list li:hover{
+  transform:translateX(5px);
+  box-shadow:0 8px 22px rgba(70,40,10,.12);
+}
+.horo-list li .star{
+  flex:0 0 auto;
+  color:var(--gold);
+  font-size:20px;
+  line-height:1.2;
+  animation:twinkle 2.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   РАЗДЕЛ 6 — ФИНАЛЬНОЕ ПОЗДРАВЛЕНИЕ
+   ============================================================ */
+.final{
+  position:relative;
+  text-align:center;
+  padding:clamp(50px, 8vw, 100px) 0 clamp(60px, 9vw, 110px);
+}
+
+.final-title{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(26px, 5.2vw, 58px);
+  line-height:1.08;
+  color:var(--burgundy);
+  letter-spacing:.02em;
+  margin-bottom:8px;
+}
+.final-title .dots{ color:var(--gold); }
+
+.final-text{
+  max-width:720px;
+  margin:22px auto 0;
+  font-size:clamp(16px, 1.9vw, 19px);
+  line-height:1.75;
+  color:var(--ink-soft);
+}
+.final-text p{ margin-bottom:16px; }
+.final-text p:first-of-type{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(17px, 2.1vw, 21px);
+  color:var(--ink);
+}
+
+.signature{
+  margin-top:26px;
+  font-family:var(--font-hand);
+  font-size:clamp(22px, 3.4vw, 34px);
+  color:var(--burgundy);
+  transform:rotate(-2deg);
+  display:inline-block;
+}
+
+/* ================= ПОДАРОК ================= */
+.gift-zone{
+  margin-top:44px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+.gift{
+  position:relative;
+  width:min(230px, 62vw);
+  cursor:pointer;
+  transition:transform .3s cubic-bezier(.2,.8,.3,1.2);
+  -webkit-tap-highlight-color:transparent;
+}
+.gift:hover{ transform:translateY(-6px) scale(1.03); }
+.gift:active{ transform:translateY(-2px) scale(.99); }
+
+.gift-svg{ width:100%; height:auto; overflow:visible; }
+
+.gift-lid{
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  transition:transform .8s cubic-bezier(.2,.8,.25,1.2);
+}
+.gift.open .gift-lid{
+  transform:translate(-16px, -46px) rotate(-16deg);
+}
+
+.gift-glow{
+  position:absolute;
+  inset:-40px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,232,160,.85), rgba(255,232,160,0) 65%);
+  opacity:0;
+  transform:scale(.4);
+  transition:opacity .7s ease, transform .9s cubic-bezier(.2,.8,.3,1.2);
+  pointer-events:none;
+  z-index:-1;
+}
+.gift.open .gift-glow{
+  opacity:1;
+  transform:scale(1);
+}
+
+.gift-hint{
+  font-family:var(--font-caps);
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:11px;
+  color:var(--ink-soft);
+  animation:floatHint 2.4s ease-in-out infinite;
+}
+@keyframes floatHint{
+  0%,100%{ transform:translateY(0); opacity:.6; }
+  50%    { transform:translateY(-5px); opacity:1; }
+}
+.gift.open ~ .gift-hint,
+.gift-zone.opened .gift-hint{ opacity:0; visibility:hidden; }
+
+.gift-reveal{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(19px, 3.2vw, 32px);
+  color:var(--burgundy);
+  line-height:1.2;
+  max-width:560px;
+  opacity:0;
+  transform:translateY(14px) scale(.96);
+  transition:opacity .7s ease .25s, transform .7s cubic-bezier(.2,.8,.3,1.3) .25s;
+  text-shadow:0 2px 0 rgba(176,141,67,.35);
+}
+.gift-zone.opened .gift-reveal{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* ================= КОНФЕТТИ ================= */
+.confetti{
+  position:fixed;
+  width:9px; height:14px;
+  z-index:999;
+  pointer-events:none;
+  will-change:transform, opacity;
+  animation:confettiFly 1.7s cubic-bezier(.15,.65,.35,1) forwards;
+}
+@keyframes confettiFly{
+  0%{
+    transform:translate(0,0) rotate(0deg);
+    opacity:1;
+  }
+  55%{
+    transform:translate(calc(var(--x) * .65), calc(var(--y) * .65)) rotate(calc(var(--r) * .55));
+    opacity:1;
+  }
+  100%{
+    transform:translate(var(--x), 78vh) rotate(var(--r));
+    opacity:0;
+  }
+}
+
+/* ================= ПОДВАЛ ================= */
+.footer{
+  text-align:center;
+  font-family:var(--font-caps);
+  font-size:11px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding:26px 16px 46px;
+  opacity:.75;
+  position:relative;
+  z-index:2;
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width:640px){
+  .cover-frame{ border-width:2px; }
+  .seal{ display:none; }
+  .article-body p{ text-align:left; }
+  .photo-frame{ transform:rotate(0deg); }
+  .weather-item{ gap:12px; padding:14px; }
+  .nom-card{ padding:22px 16px; }
+  .horo-list li{ padding:12px 14px; }
+  .rule::before, .rule::after{ max-width:80px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= СНЕГ ================= -->
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+
+<!-- ============================================================
+     РАЗДЕЛ 1 — ОБЛОЖКА ГАЗЕТЫ
+     ============================================================ -->
+<section class="cover" id="cover">
+
+  <div class="cover-frame">
+
+    <span class="deco-star" style="top:14px; left:22px; animation-delay:.1s;">✦</span>
+    <span class="deco-star" style="top:22px; right:46px; animation-delay:1.1s;">✧</span>
+    <span class="deco-star" style="bottom:30px; left:60px; animation-delay:1.8s;">✧</span>
+    <span class="deco-star" style="top:46%; right:16px; animation-delay:.6s;">✦</span>
+    <span class="deco-star" style="bottom:16%; left:14px; animation-delay:2.3s;">✦</span>
+
+    <div class="cover-top">
+      <span>Выпуск № 12 (365)</span>
+      <span>25 декабря 2026</span>
+      <span>Цена: одна улыбка</span>
+    </div>
+
+    <h1 class="masthead">
+      <span class="line-1">Вестник</span>
+      <span class="line-2">новогоднего</span>
+      <span class="line-1">волшебства</span>
+    </h1>
+    <div class="masthead-sub">Особый выпуск · Оля года — 2026</div>
+
+    <div class="rule rule--thick">✦</div>
+
+    <div class="urgent-wrap">
+      <div class="urgent">СРОЧНЫЙ ВЫПУСК!</div>
+    </div>
+
+    <p class="cover-sub">«Вся правда о нашей Оле»</p>
+    <div class="cover-date">25 декабря 2026 года</div>
+
+    <div class="rule">❄</div>
+
+    <button class="btn-open" id="openBtn">Открыть выпуск</button>
+
+    <div class="seal">
+      <span><b>★</b>Оля года<b>★</b>2026</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     РАЗДЕЛ 2 — ГЛАВНАЯ НОВОСТЬ ГОДА
+     ============================================================ -->
+<section class="section" id="news">
+  <div class="sheet">
+
+    <div class="kicker reveal">Главная новость года</div>
+
+    <div class="news-head reveal" style="--d:80ms">
+      <h2>
+        Оля официально признана человеком, <em>без которого эта школа вожатых
+        была бы совсем другой!</em>
+      </h2>
+    </div>
+
+    <div class="rule reveal" style="--d:140ms">✦</div>
+
+    <div class="article-layout">
+
+      <div class="article-body reveal" style="--d:200ms">
+        <p>
+          Редакция нашего вестника с гордостью сообщает: куратор школы вожатых
+          Оля — это тот самый человек, благодаря которому слово «вожатый»
+          перестаёт быть просто профессией и становится чем-то гораздо большим.
+        </p>
+        <p>
+          Быть куратором — задача непростая. Нужно уметь объяснять сложное
+          простыми словами, поддерживать в нужную минуту, находить подход
+          к каждому и при этом сохранять улыбку даже тогда, когда план
+          поменялся три раза за час. Оля делает это так легко, что со стороны
+          кажется, будто иначе и быть не может.
+        </p>
+
+        <blockquote class="pull-quote">
+          «Куратор — это не про контроль. Это про доверие, тепло и умение
+          зажечь в каждом искру».
+        </blockquote>
+
+        <p>
+          Участники школы вожатых отмечают: после занятий с Олей остаётся
+          не только багаж знаний, но и ощущение, что ты стал чуть увереннее
+          в себе. А это, пожалуй, и есть главный результат настоящего
+          наставника.
+        </p>
+        <p>
+          Оля умеет создавать атмосферу, в которой хочется расти, пробовать,
+          ошибаться и снова пробовать. В которой не страшно задавать вопросы
+          и в которой каждый чувствует себя частью большого общего дела.
+        </p>
+        <p>
+          Редакция «Вестника новогоднего волшебства» благодарит Олю за труд,
+          терпение и то самое особенное тепло, из которого и складывается
+          настоящая школа вожатых. Мы уверены: 2026 год запомнится не только
+          событиями, но и людьми. И Оля — безусловно, один из таких людей.
+        </p>
+      </div>
+
+      <!-- ======== ФОТОГРАФИЯ ОЛИ (файл IMG_0808.png в репозитории) ======== -->
+      <figure class="photo-frame reveal" style="--d:260ms">
+        <img src="IMG_0808.png" alt="Оля — куратор школы вожатых">
+        <figcaption>Оля — куратор школы вожатых</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     РАЗДЕЛ 3 — НОМИНАЦИИ ГОДА
+     ============================================================ -->
+<section class="section" id="nominations">
+  <div class="sheet">
+
+    <div class="kicker reveal">Награды редакции</div>
+    <h2 class="section-title reveal" style="--d:60ms">
+      Номинации <span class="accent">года</span>
+    </h2>
+    <p class="section-lead reveal" style="--d:120ms">
+      Нажмите на карточку — и награда будет торжественно вручена.
+    </p>
+
+    <div class="rule reveal" style="--d:160ms">✦</div>
+
+    <div class="nom-grid">
+
+      <article class="nom-card reveal" style="--d:180ms">
+        <div class="nom-stamp">Вручено</div>
+        <svg class="nom-medal" viewBox="0 0 100 110" aria-hidden="true">
+          <path d="M36 4 L50 40 L64 4 Z" fill="var(--burgundy)" opacity=".85"/>
+          <circle cx="50" cy="68" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50" cy="68" r="24" fill="currentColor" opacity=".10"/>
+          <path d="M50 52 l4.8 9.8 10.8 1.6 -7.8 7.6 1.9 10.7 -9.7 -5.1 -9.7 5.1 1.9 -10.7 -7.8 -7.6 10.8 -1.6 z"
+                fill="currentColor"/>
+        </svg>
+        <h3>Главный источник хорошего настроения</h3>
+        <p>За умение превращать обычный день в маленький праздник.</p>
+      </article>
+
+      <article class="nom-card reveal" style="--d:240ms">
+        <div class="nom-stamp">Вручено</div>
+        <svg class="nom-medal" viewBox="0 0 100 110" aria-hidden="true">
+          <path d="M36 4 L50 40 L64 4 Z" fill="var(--green)" opacity=".85"/>
+          <circle cx="50" cy="68" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50" cy="68" r="24" fill="currentColor" opacity=".10"/>
+          <path d="M38 60 h24 v3 h-24 z M38 68 h24 v3 h-24 z M38 76 h16 v3 h-16 z"
+                fill="currentColor"/>
+        </svg>
+        <h3>Человек, который знает всё</h3>
+        <p>За ответы на любые вопросы — даже на те, что ещё не задали.</p>
+      </article>
+
+      <article class="nom-card reveal" style="--d:300ms">
+        <div class="nom-stamp">Вручено</div>
+        <svg class="nom-medal" viewBox="0 0 100 110" aria-hidden="true">
+          <path d="M36 4 L50 40 L64 4 Z" fill="var(--gold)" opacity=".95"/>
+          <circle cx="50" cy="68" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50" cy="68" r="24" fill="currentColor" opacity=".10"/>
+          <circle cx="50" cy="68" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M50 58 v-6 M50 78 v6 M40 68 h-6 M60 68 h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Мастер вожатского спокойствия</h3>
+        <p>За невозмутимость, выдержку и умение всё разрулить.</p>
+      </article>
+
+      <article class="nom-card reveal" style="--d:360ms">
+        <div class="nom-stamp">Вручено</div>
+        <svg class="nom-medal" viewBox="0 0 100 110" aria-hidden="true">
+          <path d="M36 4 L50 40 L64 4 Z" fill="var(--burgundy-2)" opacity=".9"/>
+          <circle cx="50" cy="68" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50" cy="68" r="24" fill="currentColor" opacity=".10"/>
+          <path d="M50 54 c-8 0 -12 6 -12 12 0 8 6 14 12 20 6 -6 12 -12 12 -20 0 -6 -4 -12 -12 -12 z"
+                fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50" cy="66" r="3" fill="currentColor"/>
+        </svg>
+        <h3>Самая незаменимая Оля</h3>
+        <p>За то, что такой человек у нас есть — и он один такой.</p>
+      </article>
+
+      <article class="nom-card reveal" style="--d:420ms">
+        <div class="nom-stamp">Вручено</div>
+        <svg class="nom-medal" viewBox="0 0 100 110" aria-hidden="true">
+          <path d="M36 4 L50 40 L64 4 Z" fill="var(--green-2)" opacity=".9"/>
+          <circle cx="50" cy="68" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50" cy="68" r="24" fill="currentColor" opacity=".10"/>
+          <path d="M50 50 l3.6 10.8 h11.4 l-9.2 6.7 3.5 10.8 -9.3 -6.6 -9.3 6.6 3.5 -10.8 -9.2 -6.7 h11.4 z"
+                fill="currentColor"/>
+          <circle cx="50" cy="44" r="2" fill="currentColor"/>
+        </svg>
+        <h3>Лучший куратор года</h3>
+        <p>Главная номинация. Заслуженно, единогласно, бесспорно.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     РАЗДЕЛ 4 — ПРОГНОЗ ПОГОДЫ НА 2027
+     ============================================================ -->
+<section class="section" id="weather">
+  <div class="sheet">
+
+    <div class="kicker reveal">Метеорологическая сводка</div>
+    <h2 class="section-title reveal" style="--d:60ms">
+      Эксклюзивный прогноз <span class="accent-g">специально для Оли</span>
+    </h2>
+    <p class="section-lead reveal" style="--d:120ms">
+      Составлено синоптиками редакции на основе многолетних наблюдений за хорошим настроением.
+    </p>
+
+    <div class="rule reveal" style="--d:160ms">❄</div>
+
+    <div class="weather-board">
+
+      <div class="weather-item reveal" style="--d:180ms">
+        <div class="weather-ico">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="24" cy="24" r="8" fill="currentColor" opacity=".18"/>
+            <circle cx="24" cy="24" r="8"/>
+            <path d="M24 5 v6 M24 37 v6 M5 24 h6 M37 24 h6 M11 11 l4.2 4.2 M32.8 32.8 l4.2 4.2 M37 11 l-4.2 4.2 M15.2 32.8 l-4.2 4.2"/>
+          </svg>
+        </div>
+        <div class="weather-text">
+          <b>100% вероятность счастья</b>
+          <span>Осадки в виде поводов для улыбки — ежедневно.</span>
+        </div>
+      </div>
+
+      <div class="weather-item reveal" style="--d:230ms">
+        <div class="weather-ico">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M14 32 h20 a7 7 0 0 0 0 -14 a10 10 0 0 0 -19 -2 a8 8 0 0 0 -1 16 z" fill="currentColor" opacity=".14"/>
+            <path d="M14 32 h20 a7 7 0 0 0 0 -14 a10 10 0 0 0 -19 -2 a8 8 0 0 0 -1 16 z"/>
+            <path d="M16 38 v3 M24 38 v4 M32 38 v3"/>
+          </svg>
+        </div>
+        <div class="weather-text">
+          <b>Обильные осадки из приятных событий</b>
+          <span>Местами — настоящий снегопад из сюрпризов.</span>
+        </div>
+      </div>
+
+      <div class="weather-item reveal" style="--d:280ms">
+        <div class="weather-ico">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="18" cy="18" r="7" fill="currentColor" opacity=".18"/>
+            <circle cx="18" cy="18" r="7"/>
+            <path d="M18 4 v4 M18 28 v4 M4 18 h4 M28 18 h4"/>
+            <path d="M32 30 c0 -4 3 -7 7 -7 s7 3 7 7 c0 5 -7 11 -7 11 s-7 -6 -7 -11 z" fill="currentColor" opacity=".14"/>
+            <path d="M32 30 c0 -4 3 -7 7 -7 s7 3 7 7 c0 5 -7 11 -7 11 s-7 -6 -7 -11 z"/>
+          </svg>
+        </div>
+        <div class="weather-text">
+          <b>Тёплые встречи и солнечное настроение</b>
+          <span>Температура воздуха — комфортная круглый год.</span>
+        </div>
+      </div>
+
+      <div class="weather-item reveal" style="--d:330ms">
+        <div class="weather-ico">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M14 30 h20 a7 7 0 0 0 0 -14 a10 10 0 0 0 -19 -2 a8 8 0 0 0 -1 16 z" fill="currentColor" opacity=".14"/>
+            <path d="M14 30 h20 a7 7 0 0 0 0 -14 a10 10 0 0 0 -19 -2 a8 8 0 0 0 -1 16 z"/>
+            <path d="M18 39 l3 -5 M24 39 l3 -5 M30 39 l3 -5"/>
+          </svg>
+        </div>
+        <div class="weather-text">
+          <b>Никаких штормов из дедлайнов!</b>
+          <span>Атмосферный фронт задач пройдёт стороной.</span>
+        </div>
+      </div>
+
+      <div class="weather-item reveal" style="--d:380ms">
+        <div class="weather-ico">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M24 6 l4.4 13.2 h13.9 l-11.2 8.2 4.3 13.2 -11.4 -8.1 -11.4 8.1 4.3 -13.2 -11.2 -8.2 h13.9 z"
+                  fill="currentColor" opacity=".16"/>
+            <path d="M24 6 l4.4 13.2 h13.9 l-11.2 8.2 4.3 13.2 -11.4 -8.1 -11.4 8.1 4.3 -13.2 -11.2 -8.2 h13.9 z"/>
+          </svg>
+        </div>
+        <div class="weather-text">
+          <b>Повышенная концентрация удачи</b>
+          <span>И исполнение желаний — с вероятностью 100%.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     РАЗДЕЛ 5 — ГОРОСКОП ОЛИ НА 2027 ГОД
+     ============================================================ -->
+<section class="section" id="horoscope">
+  <div class="sheet">
+
+    <div class="kicker reveal">Астрологическая колонка</div>
+    <h2 class="section-title reveal" style="--d:60ms">
+      Гороскоп Оли <span class="accent">на 2027 год</span>
+    </h2>
+
+    <div class="rule reveal" style="--d:120ms">✧</div>
+
+    <div class="horoscope reveal" style="--d:160ms">
+
+      <svg class="constellation" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g stroke="var(--gold)" stroke-width="1" opacity=".7">
+          <path d="M20 40 L60 70 L100 45 L140 80 L180 55"/>
+          <path d="M60 70 L55 130 L100 160 L150 130 L140 80"/>
+        </g>
+        <g fill="var(--gold)">
+          <circle cx="20" cy="40" r="3"/>
+          <circle cx="60" cy="70" r="4"/>
+          <circle cx="100" cy="45" r="3"/>
+          <circle cx="140" cy="80" r="4"/>
+          <circle cx="180" cy="55" r="3"/>
+          <circle cx="55" cy="130" r="3"/>
+          <circle cx="100" cy="160" r="4"/>
+          <circle cx="150" cy="130" r="3"/>
+        </g>
+      </svg>
+
+      <svg class="constellation constellation--left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g stroke="var(--burgundy)" stroke-width="1" opacity=".5">
+          <path d="M30 50 L70 90 L120 60 L160 100"/>
+        </g>
+        <g fill="var(--burgundy)">
+          <circle cx="30" cy="50" r="3"/>
+          <circle cx="70" cy="90" r="4"/>
+          <circle cx="120" cy="60" r="3"/>
+          <circle cx="160" cy="100" r="4"/>
+        </g>
+      </svg>
+
+      <ul class="horo-list">
+        <li>
+          <span class="star">✦</span>
+          <span>Вас ждут новые достижения — и каждое будет по-настоящему вашим.</span>
+        </li>
+        <li>
+          <span class="star">✦</span>
+          <span>Ваша доброта вернётся к вам вдвойне. Вселенная уже готовит ответ.</span>
+        </li>
+        <li>
+          <span class="star">✦</span>
+          <span>Впереди несколько приятных сюрпризов, о которых вы пока не догадываетесь.</span>
+        </li>
+        <li>
+          <span class="star">✦</span>
+          <span>В новом году обязательно найдётся время для отдыха, путешествий и исполнения желаний.</span>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     РАЗДЕЛ 6 — ФИНАЛЬНОЕ ПОЗДРАВЛЕНИЕ
+     ============================================================ -->
+<section class="final" id="final">
+  <div class="sheet">
+
+    <div class="kicker reveal">Последняя страница номера</div>
+
+    <h2 class="final-title reveal" style="--d:60ms">
+      И САМОЕ ГЛАВНОЕ<span class="dots">…</span>
+    </h2>
+
+    <div class="rule reveal" style="--d:100ms">❄</div>
+
+    <div class="final-text reveal" style="--d:140ms">
+      <p>
+        Оля, спасибо, что делаете нашу школу вожатых не просто местом обучения,
+        а местом, куда хочется возвращаться.
+      </p>
+      <p>
+        Спасибо за знания, поддержку, атмосферу и за то, что делитесь с нами
+        частичкой своего опыта.
+      </p>
+      <p>
+        Пусть 2027 год принесёт вам столько же тепла, сколько вы дарите
+        окружающим! Желаем исполнения желаний, новых возможностей, искренних
+        улыбок, ярких событий и как можно больше поводов для счастья.
+      </p>
+      <p style="font-family:var(--font-display); font-style:italic; font-size:clamp(18px,2.2vw,24px); color:var(--burgundy); font-weight:700;">
+        С Новым годом!
+      </p>
+    </div>
+
+    <div class="reveal" style="--d:200ms">
+      <span class="signature">С любовью, ваш Тайный Санта 🎅</span>
+    </div>
+
+    <div class="rule reveal" style="--d:240ms">✦</div>
+
+    <!-- ================= ПОДАРОК ================= -->
+    <div class="gift-zone reveal" style="--d:280ms" id="giftZone">
+
+      <div class="gift" id="gift" role="button" tabindex="0"
+           aria-label="Нажмите, чтобы открыть подарок">
+        <div class="gift-glow"></div>
+
+        <svg class="gift-svg" viewBox="0 0 200 190" aria-hidden="true">
+          <g class="gift-body">
+            <rect x="40" y="84" width="120" height="82" rx="5" fill="#7a1b2a"/>
+            <rect x="40" y="84" width="120" height="12" rx="5" fill="#8f2231"/>
+            <rect x="92" y="84" width="16" height="82" fill="#d4b565"/>
+            <rect x="40" y="160" width="120" height="6" rx="3" fill="#5f141f" opacity=".5"/>
+          </g>
+
+          <g class="gift-lid">
+            <rect x="30" y="62" width="140" height="28" rx="5" fill="#9c2b3c"/>
+            <rect x="30" y="62" width="140" height="8" rx="4" fill="#b5394a" opacity=".7"/>
+            <rect x="92" y="62" width="16" height="28" fill="#d4b565"/>
+            <path d="M100 62 C78 62 68 46 78 38 C88 30 100 46 100 62 Z" fill="#d4b565"/>
+            <path d="M100 62 C122 62 132 46 122 38 C112 30 100 46 100 62 Z" fill="#d4b565"/>
+            <path d="M78 38 C70 32 68 24 74 20 C82 15 92 28 100 44 Z" fill="#b08d43" opacity=".7"/>
+            <path d="M122 38 C130 32 132 24 126 20 C118 15 108 28 100 44 Z" fill="#b08d43" opacity=".7"/>
+            <circle cx="100" cy="60" r="9" fill="#b08d43"/>
+            <circle cx="100" cy="60" r="5" fill="#e0c887"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="gift-hint">Нажмите на подарок</div>
+
+      <div class="gift-reveal">
+        Вы заслужили всё самое лучшее!
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="footer">
+  Вестник новогоднего волшебства · Особый выпуск · 2026
+</footer>
+
+
+<script>
+/* ============================================================
+   1. ПАДАЮЩИЙ СНЕГ (canvas)
+   ============================================================ */
+(function initSnow(){
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W = 0, H = 0;
+  let flakes = [];
+  let rafId = null;
+
+  function makeFlake(initial){
+    return {
+      x: Math.random() * window.innerWidth,
+      y: initial ? Math.random() * window.innerHeight : -12,
+      r: Math.random() * 2.4 + 0.8,
+      speed: Math.random() * 0.85 + 0.35,
+      drift: Math.random() * 0.8 - 0.4,
+      phase: Math.random() * Math.PI * 2,
+      opacity: Math.random() * 0.5 + 0.35
+    };
+  }
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.round(W / 16);
+    if (flakes.length === 0){
+      flakes = Array.from({ length: count }, () => makeFlake(true));
+    } else if (flakes.length < count){
+      while (flakes.length < count) flakes.push(makeFlake(true));
+    } else if (flakes.length > count){
+      flakes.length = count;
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+
+    for (const f of flakes){
+      f.y += f.speed;
+      f.phase += 0.012;
+      f.x += Math.sin(f.phase) * 0.55 + f.drift;
+
+      if (f.y > H + 12){
+        Object.assign(f, makeFlake(false));
+      }
+      if (f.x > W + 12) f.x = -12;
+      if (f.x < -12)    f.x = W + 12;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.opacity + ')';
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (!reduceMotion){
+    draw();
+  } else {
+    draw();
+    cancelAnimationFrame(rafId);
+  }
+})();
+
+
+/* ============================================================
+   2. ПОЯВЛЕНИЕ БЛОКОВ ПРИ ПРОКРУТКЕ
+   ============================================================ */
+(function initReveal(){
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -60px 0px'
+  });
+
+  items.forEach(el => observer.observe(el));
+})();
+
+
+/* ============================================================
+   3. КНОПКА «ОТКРЫТЬ ВЫПУСК»
+   ============================================================ */
+(function initCoverButton(){
+  const cover = document.getElementById('cover');
+  const openBtn = document.getElementById('openBtn');
+  const newsSection = document.getElementById('news');
+
+  if (!cover || !openBtn || !newsSection) return;
+
+  openBtn.addEventListener('click', () => {
+    cover.classList.add('cover--out');
+
+    setTimeout(() => {
+      cover.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      newsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 720);
+  });
+})();
+
+
+/* ============================================================
+   4. ИНТЕРАКТИВНЫЕ КАРТОЧКИ НОМИНАЦИЙ
+   ============================================================ */
+(function initNominations(){
+  document.querySelectorAll('.nom-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('awarded');
+    });
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        card.classList.toggle('awarded');
+      }
+    });
+  });
+})();
+
+
+/* ============================================================
+   5. ПОДАРОК + КОНФЕТТИ
+   ============================================================ */
+(function initGift(){
+  const gift = document.getElementById('gift');
+  const zone = document.getElementById('giftZone');
+  if (!gift || !zone) return;
+
+  const COLORS = [
+    '#7a1b2a', '#9c2b3c', '#b08d43', '#d4b565',
+    '#1e3b2e', '#2c5543', '#e8d9ba', '#f2e7cf'
+  ];
+
+  let opened = false;
+
+  function spawnConfetti(){
+    const rect = gift.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+
+    const total = 90;
+    for (let i = 0; i < total; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti';
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist  = 120 + Math.random() * 340;
+      const dx = Math.cos(angle) * dist;
+      const dy = -(Math.abs(Math.sin(angle)) * 260 + 90) - Math.random() * 120;
+
+      piece.style.left = originX + 'px';
+      piece.style.top  = originY + 'px';
+      piece.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      piece.style.setProperty('--x', dx + 'px');
+      piece.style.setProperty('--y', dy + 'px');
+      piece.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+      piece.style.animationDelay = (Math.random() * 0.25) + 's';
+      piece.style.width  = (6 + Math.random() * 6) + 'px';
+      piece.style.height = (9 + Math.random() * 9) + 'px';
+      piece.style.borderRadius = Math.random() > 0.7 ? '50%' : '2px';
+
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 2200);
+    }
+  }
+
+  function openGift(){
+    if (opened) return;
+    opened = true;
+
+    gift.classList.add('open');
+    zone.classList.add('opened');
+    spawnConfetti();
+
+    setTimeout(spawnConfetti, 380);
+  }
+
+  gift.addEventListener('click', openGift);
+  gift.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openGift();
+    }
+  });
+})();
+
+
+/* ============================================================
+   6. Плавная прокрутка для якорей
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const id = link.getAttribute('href');
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
